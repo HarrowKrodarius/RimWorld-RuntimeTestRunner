@@ -1,0 +1,113 @@
+{
+    "Assemblies": [
+        {
+            "Name": "ShieldApparel",
+            "Version": "1.0.0.0",
+            "ExpectedCount": 1,
+            "Sha256": "bd53cd13a742c83adae44f79c7ad29bbebe7d99b9f566c01abaeaf78ba2be6c5"
+        },
+        {
+            "Name": "GrimWorld_Framework",
+            "ExpectedCount": 1
+        },
+        {
+            "Name": "GW4KArmor",
+            "ExpectedCount": 1
+        },
+        {
+            "Name": "ColorPicker",
+            "ExpectedCount": 1
+        }
+    ],
+    "Definitions": [
+        {
+            "TypeName": "Verse.ThingCategoryDef",
+            "DefName": "GW_Shield",
+            "ExpectedPresent": true
+        },
+        {
+            "TypeName": "Verse.ThingCategoryDef",
+            "DefName": "GW_TwoHanded",
+            "ExpectedPresent": true
+        }
+    ],
+    "Patches": [
+        {
+            "TypeName": "RimWorld.Pawn_DraftController",
+            "MethodName": "set_Drafted",
+            "ParameterTypes": ["System.Boolean"],
+            "Kind": "prefix",
+            "Owner": "Rimworld.Grimworld.Framework.ShieldApparel",
+            "PatchAssembly": "ShieldApparel",
+            "ExpectedCount": 1
+        },
+        {
+            "TypeName": "RimWorld.Pawn_DraftController",
+            "MethodName": "set_Drafted",
+            "ParameterTypes": ["System.Boolean"],
+            "Kind": "postfix",
+            "Owner": "Rimworld.Grimworld.Framework.ShieldApparel",
+            "PatchAssembly": "ShieldApparel",
+            "ExpectedCount": 1
+        },
+        {
+            "TypeName": "RimWorld.ApparelGraphicRecordGetter",
+            "MethodName": "TryGetGraphicApparel",
+            "ParameterTypes": [
+                "RimWorld.Apparel",
+                "RimWorld.BodyTypeDef",
+                "System.Boolean",
+                "RimWorld.ApparelGraphicRecord&"
+            ],
+            "Kind": "prefix",
+            "Owner": "Rimworld.Grimworld.Framework.ShieldApparel",
+            "PatchAssembly": "ShieldApparel",
+            "ExpectedCount": 1
+        },
+        {
+            "TypeName": "Verse.Pawn",
+            "MethodName": "TickRare",
+            "ParameterTypes": [],
+            "Kind": "prefix",
+            "PatchAssembly": "ShieldApparel",
+            "ExpectedCount": 0
+        },
+        {
+            "TypeName": "Verse.Pawn",
+            "MethodName": "TickRare",
+            "ParameterTypes": [],
+            "Kind": "postfix",
+            "PatchAssembly": "ShieldApparel",
+            "ExpectedCount": 0
+        },
+        {
+            "TypeName": "Verse.Pawn",
+            "MethodName": "TickRare",
+            "ParameterTypes": [],
+            "Kind": "transpiler",
+            "PatchAssembly": "ShieldApparel",
+            "ExpectedCount": 0
+        },
+        {
+            "TypeName": "Verse.Pawn",
+            "MethodName": "TickRare",
+            "ParameterTypes": [],
+            "Kind": "finalizer",
+            "PatchAssembly": "ShieldApparel",
+            "ExpectedCount": 0
+        },
+        {
+            "TypeName": "RimWorld.ApparelGraphicRecordGetter",
+            "MethodName": "TryGetGraphicApparel",
+            "ParameterTypes": [
+                "RimWorld.Apparel",
+                "RimWorld.BodyTypeDef",
+                "System.Boolean",
+                "RimWorld.ApparelGraphicRecord&"
+            ],
+            "Kind": "postfix",
+            "PatchAssembly": "GW4KArmor",
+            "ExpectedCount": 1
+        }
+    ]
+}

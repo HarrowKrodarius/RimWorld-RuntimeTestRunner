@@ -1,0 +1,19 @@
+{
+    "SchemaVersion": 1,
+    "Entries": [
+        {
+            "Id": "ENV-001",
+            "Message": "Tried loading mod with the same packageId multiple times: LWM.DeepStorage. Ignoring the duplicates.",
+            "Reason": "Preexisting duplicate installed package discovered during mod enumeration.",
+            "AllowedProfiles": [
+                "framework-standalone",
+                "framework-core"
+            ],
+            "ExcludedActivePackages": [
+                "lwm.deepstorage"
+            ],
+            "Evidence": "Observed in both the original playing environment and the first isolated Framework startup test. Exact-message classification independently regression-tested. Original runtime evidence retained locally by the maintainer.",
+            "ReviewedDate": "2026-12-15"
+        }
+    ]
+}

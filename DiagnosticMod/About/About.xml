@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+    <name>GrimWorld Runtime Diagnostics [Development Only]</name>
+    <author>Harrow Krodarius</author>
+    <packageId>HarrowKrodarius.GrimWorld.RuntimeDiagnostics</packageId>
+
+    <supportedVersions>
+        <li>1.7</li>
+    </supportedVersions>
+
+    <description>
+Development-only diagnostic mod for automated RimWorld runtime testing.
+
+Inspects loaded modules, assembly identities, definition availability and
+Harmony patch registrations.
+
+Only executes when explicitly launched through the RuntimeTestRunner
+with a matching isolated test request.
+
+Not intended for normal gameplay or public distribution.
+    </description>
+
+    <modDependencies>
+        <li>
+            <packageId>brrainz.harmony</packageId>
+            <displayName>Harmony</displayName>
+        </li>
+    </modDependencies>
+
+    <loadAfter>
+        <li>brrainz.harmony</li>
+        <li>Grimworld.Framework</li>
+        <li>Grimworld.Core</li>
+    </loadAfter>
+</ModMetaData>

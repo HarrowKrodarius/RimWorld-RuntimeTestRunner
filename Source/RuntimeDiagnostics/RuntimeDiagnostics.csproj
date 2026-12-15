@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!--
+        External GrimWorld development diagnostic tool.
+
+        This project is not part of any production GrimWorld module.
+    -->
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+
+        <AssemblyName>GrimWorld.RuntimeDiagnostics</AssemblyName>
+        <RootNamespace>GrimWorld.RuntimeDiagnostics</RootNamespace>
+
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+        <FileVersion>1.0.0.0</FileVersion>
+
+        <Deterministic>true</Deterministic>
+        <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+        <EnableSourceLink>false</EnableSourceLink>
+        <EmbedUntrackedSources>false</EmbedUntrackedSources>
+
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);1591</NoWarn>
+
+        <DebugType>embedded</DebugType>
+
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+        <OutputPath>bin/$(Configuration)/</OutputPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp">
+            <HintPath>$(RimWorldPath)/Assembly-CSharp.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+        <Reference Include="UnityStubs">
+            <HintPath>$(RimWorldPath)/UnityStubs.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+        <Reference Include="0Harmony">
+            <HintPath>$(HarmonyPath)</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+    <Target Name="VerifyExternalReferences"
+            BeforeTargets="ResolveReferences">
+
+        <Error Condition="!Exists('$(RimWorldPath)/Assembly-CSharp.dll')"
+               Text="RimWorldPath must identify a valid RimWorld installation." />
+
+        <Error Condition="!Exists('$(RimWorldPath)/UnityStubs.dll')"
+               Text="UnityStubs.dll was not found." />
+
+        <Error Condition="!Exists('$(HarmonyPath)')"
+               Text="HarmonyPath must identify the installed 0Harmony.dll." />
+
+    </Target>
+
+</Project>

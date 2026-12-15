@@ -1,0 +1,177 @@
+# ==================================================
+# GrimWorld RuntimeTestRunner
+# ==================================================
+
+# --------------------------------------------------
+# Private runtime evidence and recovery backups
+# --------------------------------------------------
+
+/Runs/
+/RunnerCorrection.*/
+/RuntimeRunnerAcceptance.*/
+/RuntimeRunnerRepository.*/
+/Local/
+/Backups/
+/OriginalBackup/
+/CollectedLogs/
+/Artifacts/
+/Audit/
+/Audits/
+
+# --------------------------------------------------
+# Local runtime pointers and acceptance evidence
+# --------------------------------------------------
+
+/latest-run.txt
+/accepted-runtime-run-id.txt
+/current-*.txt
+
+acceptance.json
+acceptance-status.txt
+acceptance-evidence.sha256
+
+gw-runtime-request.json
+gw-runtime-report.json
+gw-runtime-report.json.tmp
+
+game-process-id.txt
+
+original-config-before.txt
+original-config-after.txt
+original-saves-before.txt
+original-saves-after.txt
+
+framework-before.txt
+framework-after.txt
+core-before.txt
+core-after.txt
+
+detected-log-errors.txt
+known-log-errors.txt
+unexpected-log-errors.txt
+
+# --------------------------------------------------
+# Generated build evidence
+# --------------------------------------------------
+
+/diagnostic-build.log
+/diagnostic-reference-audit.txt
+/diagnostic-mod.sha256
+/diagnostic-source.sha256
+/runner-source.sha256
+
+*.sha256
+*.log
+
+# --------------------------------------------------
+# Local configuration overrides
+# --------------------------------------------------
+
+/Config/local-settings.json
+/Config/local-settings.ps1
+/Config/known-log-errors.local.json
+
+*.local.json
+*.local.ps1
+*.local.sh
+
+.env
+.env.*
+!.env.example
+
+# --------------------------------------------------
+# Generated diagnostic distribution
+# --------------------------------------------------
+
+/DiagnosticMod/1.7/Assemblies/
+
+# --------------------------------------------------
+# .NET build outputs and IDE files
+# --------------------------------------------------
+
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+.vscode/
+TestResults/
+
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.csproj.user
+*.pdb
+*.cache
+
+# --------------------------------------------------
+# Binary dependencies and generated artifacts
+# --------------------------------------------------
+
+*.dll
+*.exe
+*.so
+*.dylib
+*.deps.json
+*.runtimeconfig.json
+*.nupkg
+*.snupkg
+
+# --------------------------------------------------
+# Personal RimWorld data
+# --------------------------------------------------
+
+*.rws
+*.rml
+*.rsc
+*.rid
+*.xtp
+*.xgm
+*.ccg
+*.rwh
+
+ModsConfig.xml
+Prefs.xml
+KeyPrefs.xml
+Knowledge.xml
+LastPlayedVersion.txt
+
+Mod_*.xml
+
+# --------------------------------------------------
+# Archives and temporary files
+# --------------------------------------------------
+
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+*.tmp
+*.temp
+*.bak
+*.old
+
+# --------------------------------------------------
+# Credentials and private keys
+# --------------------------------------------------
+
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+
+# --------------------------------------------------
+# Operating system files
+# --------------------------------------------------
+
+.DS_Store
+Thumbs.db
+Desktop.ini
