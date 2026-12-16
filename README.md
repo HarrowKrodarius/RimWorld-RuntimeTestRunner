@@ -740,3 +740,25 @@ RuntimeTestRunner is an unofficial development utility.
 
 It is not affiliated with or endorsed by Ludeon Studios, the Harmony
 developers or the original GrimWorld development team.
+
+### Core Imperialis diagnostics
+
+The `core-imperialis` check verifies the presence and identities of the
+maintained Core assemblies, the shared Framework assembly and
+representative required Core definitions.
+
+Run it using:
+
+```bash
+bash run.sh --profile framework-core --check core-imperialis
+```
+
+The reusable check does not pin assembly checksums or require optional
+vehicle definitions to be absent. Candidate-specific acceptance runs
+may add those expectations when appropriate.
+
+The original candidate-specific check passed 39 of 39 automated checks,
+including 20 of 20 in-game assertions, on 2026-12-16.
+
+The check validates startup and definition availability. It does not
+replace targeted gameplay or asset-resolution testing.

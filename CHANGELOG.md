@@ -89,3 +89,11 @@ Initial independently maintained RuntimeTestRunner release candidate.
 - A completely clean RimWorld installation has not been tested.
 - Linux and macOS execution have not been validated.
 - Public redistribution licensing remains undecided.
+
+## Core runtime check addition - 2026-12-16
+
+- Added the reusable `core-imperialis` diagnostic specification.
+- Added three managed assembly expectations and twelve required
+  Core definition expectations.
+- Documented usage with the `framework-core` profile.
+- No changes to the diagnostic assembly or launcher implementation.

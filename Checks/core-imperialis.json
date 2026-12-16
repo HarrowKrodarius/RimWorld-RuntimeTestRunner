@@ -1,0 +1,81 @@
+{
+    "Assemblies": [
+        {
+            "Name": "Core_Imperialis",
+            "Version": "1.0.0.0",
+            "ExpectedCount": 1
+        },
+        {
+            "Name": "Mine-Extensions",
+            "Version": "1.0.0.0",
+            "ExpectedCount": 1
+        },
+        {
+            "Name": "GrimWorld_Framework",
+            "ExpectedCount": 1
+        }
+    ],
+    "Definitions": [
+        {
+            "TypeName": "Verse.ThingDef",
+            "DefName": "GW_Cogitator",
+            "ExpectedPresent": true
+        },
+        {
+            "TypeName": "Verse.ResearchProjectDef",
+            "DefName": "GW_Cogitator",
+            "ExpectedPresent": true
+        },
+        {
+            "TypeName": "Verse.ThingDef",
+            "DefName": "IndoctrinationChamber",
+            "ExpectedPresent": true
+        },
+        {
+            "TypeName": "Verse.ResearchProjectDef",
+            "DefName": "indoctrination_chamber",
+            "ExpectedPresent": true
+        },
+        {
+            "TypeName": "Verse.ThingDef",
+            "DefName": "HP_Adamantium",
+            "ExpectedPresent": true
+        },
+        {
+            "TypeName": "Verse.ThingDef",
+            "DefName": "HP_Auramite",
+            "ExpectedPresent": true
+        },
+        {
+            "TypeName": "Verse.ThingDef",
+            "DefName": "HP_Ceramite",
+            "ExpectedPresent": true
+        },
+        {
+            "TypeName": "Verse.ThingDef",
+            "DefName": "FieldMedkit",
+            "ExpectedPresent": true
+        },
+        {
+            "TypeName": "Verse.ThingDef",
+            "DefName": "AdvancedMedkit",
+            "ExpectedPresent": true
+        },
+        {
+            "TypeName": "Verse.ThingDef",
+            "DefName": "RelicMedkit",
+            "ExpectedPresent": true
+        },
+        {
+            "TypeName": "Verse.ThingDef",
+            "DefName": "MineableHP_Adamantium",
+            "ExpectedPresent": true
+        },
+        {
+            "TypeName": "Verse.ThingDef",
+            "DefName": "MineableHP_Auramite",
+            "ExpectedPresent": true
+        }
+    ],
+    "Patches": []
+}
