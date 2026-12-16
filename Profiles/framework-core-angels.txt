@@ -1,0 +1,12 @@
+brrainz.harmony
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey
+oskarpotocki.vanillafactionsexpanded.core
+grimworld.framework
+grimworld.core
+
+happypurging.ageofdarkness

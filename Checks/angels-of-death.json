@@ -1,0 +1,507 @@
+{
+    "Assemblies":  [
+                       {
+                           "Name":  "Core_Imperialis",
+                           "Version":  "1.0.0.0",
+                           "ExpectedCount":  1
+                       },
+                       {
+                           "Name":  "Mine-Extensions",
+                           "Version":  "1.0.0.0",
+                           "ExpectedCount":  1
+                       },
+                       {
+                           "Name":  "GrimWorld_Framework",
+                           "ExpectedCount":  1
+                       },
+                       {
+                           "Name":  "ShieldApparel",
+                           "ExpectedCount":  1
+                       },
+                       {
+                           "Name":  "GW4KArmor",
+                           "ExpectedCount":  1
+                       },
+                       {
+                           "Name":  "ColorPicker",
+                           "ExpectedCount":  1
+                       },
+                       {
+                           "Name":  "GravDamege",
+                           "ExpectedCount":  1
+                       }
+                   ],
+    "Definitions":  [
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_Cogitator",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "GW_Cogitator",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "IndoctrinationChamber",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "indoctrination_chamber",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "HP_Adamantium",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "HP_Auramite",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "HP_Ceramite",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "FieldMedkit",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "AdvancedMedkit",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "RelicMedkit",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "MineableHP_Adamantium",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "MineableHP_Auramite",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingCategoryDef",
+                            "DefName":  "GW_Shield",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingCategoryDef",
+                            "DefName":  "GW_TwoHanded",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_Scout",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_PhobosArmor",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_TacticusArmor",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_GravisArmorNeckPlate",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_IndomitusTerminatorArmor",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_ScoutHelmet_B",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_TacticusHelmet_Laurels",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_TerminatorHelmet_Lensed",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_CM_DAngelHelmet_B",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_CM_UMngelHelmet_B",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_TacticusBackpack",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_AssaultJumpPack",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_TacticusShoulderPads_TypeA",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_CombatShieldB",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_StormShieldB",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_PrimarisShield",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_SalamanderShield",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_AOD_Bolter_Gun_Bolter",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_AOD_Executor_Bolt_Rifle",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_AOD_Plasma_Incinerator",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_AOD_MeltaGun",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_AOD_Gun_HeavyFlamer",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_AOD_Chainsword",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_AOD_Powersword",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_AOD_ThunderHammer",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_AOD_Gun_StormBolter",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_AOD_Gun_GravCannon",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_Gun_GravRifle",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_Gun_GravPistol",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_Building_HeavyBolter",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_Building_Lascannon",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_SM_ArmorBench",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "HP_ImperialFabricationBench",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "RimWorld.FactionDef",
+                            "DefName":  "GW_SM_AdeptusAstartes",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "RimWorld.FactionDef",
+                            "DefName":  "GW_CrashlandedAngels",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.PawnKindDef",
+                            "DefName":  "GW_SM_AR_BolterScout",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.PawnKindDef",
+                            "DefName":  "GW_SM_AR_MeleeTier3",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.PawnKindDef",
+                            "DefName":  "GW_SM_AR_RangedTier3",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.PawnKindDef",
+                            "DefName":  "GW_SM_BL_BolterScout",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "GW_SM_AstartesBasicShields",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "GW_SM_AstartesFabrication",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "GW_SM_AstartesHeavy",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "GW_SM_AstartesLight",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "GW_SM_AstartesMedium",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "GW_SM_CodexAstartes",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "GW_SM_DarkAngels",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "GW_SM_Jump_Packs",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "GW_SM_NightLord",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "GW_SM_Salamander",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ResearchProjectDef",
+                            "DefName":  "GW_SM_Ultarmarines",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.SoundDef",
+                            "DefName":  "HP_Executor_Bolt_Gun_Sound",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.SoundDef",
+                            "DefName":  "HP_Incinerator_Gun_Sound",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.SoundDef",
+                            "DefName":  "GW_SM_Flamer_Sound",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.SoundDef",
+                            "DefName":  "GW_SM_Grav_Sound",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.SoundDef",
+                            "DefName":  "GW_SM_Lascannon",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.SoundDef",
+                            "DefName":  "GW_SM_LascannonB",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.SoundDef",
+                            "DefName":  "GW_SS_VokiteLight",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.SoundDef",
+                            "DefName":  "GW_SS_VokiteMedium",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.SoundDef",
+                            "DefName":  "GW_SS_VokiteHeavy",
+                            "ExpectedPresent":  true
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "GW_LandRaider_Blueprint",
+                            "ExpectedPresent":  false
+                        },
+                        {
+                            "TypeName":  "Verse.ThingDef",
+                            "DefName":  "Bullet_Predator_MainTurret",
+                            "ExpectedPresent":  false
+                        },
+                        {
+                            "TypeName":  "Verse.SoundDef",
+                            "DefName":  "stormTalonfly",
+                            "ExpectedPresent":  false
+                        }
+                    ],
+    "Patches":  [
+                    {
+                        "TypeName":  "RimWorld.Pawn_DraftController",
+                        "MethodName":  "set_Drafted",
+                        "ParameterTypes":  [
+                                               "System.Boolean"
+                                           ],
+                        "Kind":  "prefix",
+                        "Owner":  "Rimworld.Grimworld.Framework.ShieldApparel",
+                        "PatchAssembly":  "ShieldApparel",
+                        "ExpectedCount":  1
+                    },
+                    {
+                        "TypeName":  "RimWorld.Pawn_DraftController",
+                        "MethodName":  "set_Drafted",
+                        "ParameterTypes":  [
+                                               "System.Boolean"
+                                           ],
+                        "Kind":  "postfix",
+                        "Owner":  "Rimworld.Grimworld.Framework.ShieldApparel",
+                        "PatchAssembly":  "ShieldApparel",
+                        "ExpectedCount":  1
+                    },
+                    {
+                        "TypeName":  "RimWorld.ApparelGraphicRecordGetter",
+                        "MethodName":  "TryGetGraphicApparel",
+                        "ParameterTypes":  [
+                                               "RimWorld.Apparel",
+                                               "RimWorld.BodyTypeDef",
+                                               "System.Boolean",
+                                               "RimWorld.ApparelGraphicRecord\u0026"
+                                           ],
+                        "Kind":  "prefix",
+                        "Owner":  "Rimworld.Grimworld.Framework.ShieldApparel",
+                        "PatchAssembly":  "ShieldApparel",
+                        "ExpectedCount":  1
+                    },
+                    {
+                        "TypeName":  "Verse.Pawn",
+                        "MethodName":  "TickRare",
+                        "ParameterTypes":  [
+
+                                           ],
+                        "Kind":  "prefix",
+                        "PatchAssembly":  "ShieldApparel",
+                        "ExpectedCount":  0
+                    },
+                    {
+                        "TypeName":  "Verse.Pawn",
+                        "MethodName":  "TickRare",
+                        "ParameterTypes":  [
+
+                                           ],
+                        "Kind":  "postfix",
+                        "PatchAssembly":  "ShieldApparel",
+                        "ExpectedCount":  0
+                    },
+                    {
+                        "TypeName":  "Verse.Pawn",
+                        "MethodName":  "TickRare",
+                        "ParameterTypes":  [
+
+                                           ],
+                        "Kind":  "transpiler",
+                        "PatchAssembly":  "ShieldApparel",
+                        "ExpectedCount":  0
+                    },
+                    {
+                        "TypeName":  "Verse.Pawn",
+                        "MethodName":  "TickRare",
+                        "ParameterTypes":  [
+
+                                           ],
+                        "Kind":  "finalizer",
+                        "PatchAssembly":  "ShieldApparel",
+                        "ExpectedCount":  0
+                    },
+                    {
+                        "TypeName":  "RimWorld.ApparelGraphicRecordGetter",
+                        "MethodName":  "TryGetGraphicApparel",
+                        "ParameterTypes":  [
+                                               "RimWorld.Apparel",
+                                               "RimWorld.BodyTypeDef",
+                                               "System.Boolean",
+                                               "RimWorld.ApparelGraphicRecord\u0026"
+                                           ],
+                        "Kind":  "postfix",
+                        "PatchAssembly":  "GW4KArmor",
+                        "ExpectedCount":  1
+                    }
+                ]
+}
