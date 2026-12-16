@@ -21,7 +21,8 @@ Initial independently maintained RuntimeTestRunner release candidate.
 - Process exit-code verification.
 - Runtime timeout handling and controlled process cleanup.
 - Isolated runtime save-data directories.
-- Original configuration and save backups.
+- Original configuration and save backups (now content-addressed incremental
+  snapshots for new runtime runs).
 - Before-and-after environment integrity manifests.
 - Configurable protected directories.
 - Configurable expected module installation locations.
@@ -44,6 +45,13 @@ Initial independently maintained RuntimeTestRunner release candidate.
 - Repository privacy exclusions and line-ending rules.
 - Independent RimWorld RuntimeTestRunner project branding.
 
+- SHA-256 deduplicated objects, immutable snapshots and independent run references.
+- Verified transaction publication, isolated reconstruction and recovery CLI.
+- Native interrupted-run reconciliation and explicit interruption review.
+- Historical import with original acceptance schemas, provenance and outcomes.
+- Shared runtime, recovery and diagnostic-build operation lock.
+- Interrupted diagnostic-build supervision and runtime startup integrity guards.
+
 ### Fixed
 
 - Windows process exit-code retention.
@@ -54,6 +62,8 @@ Initial independently maintained RuntimeTestRunner release candidate.
 - Historical run identifier requirements in reusable log validation.
 - Missing Vanilla Expanded Framework dependency in the
   Framework-Core test profile.
+
+- Native recovery CLI test fixture now includes historical recovery dependencies.
 
 ### Validation
 
@@ -74,6 +84,19 @@ Initial independently maintained RuntimeTestRunner release candidate.
 - Original configuration and saves: unchanged.
 - Production GrimWorld distributions: unchanged.
 
+- Incremental backups: 330 unique synthetic assertions passed; eight additional
+  retirement compatibility assertions passed (338 total).
+- Existing integrity-helper regression: 12/12 passed.
+- Incremental production runtime acceptance: 40/40 across two runs.
+- Native isolated reconstruction: 12 verification requirements passed.
+- Native and historical CLI regression: 8/8 and 10/10 passed (repeated tests).
+- Historical imports and independent reconstructions: 11/11 each; original
+  outcomes retained, including three failures.
+- Accepted store: 13 references, two snapshots, 186 objects.
+- Separately authorized one-time maintenance: 44 redundant payload directories
+  retired; 38,374,658,048 observed free bytes gained; retained evidence, live
+  data, protected distributions and startup readiness verified.
+
 ### Known Limitations
 
 - Startup validation does not establish gameplay compatibility.
@@ -89,6 +112,11 @@ Initial independently maintained RuntimeTestRunner release candidate.
 - A completely clean RimWorld installation has not been tested.
 - Linux and macOS execution have not been validated.
 - Public redistribution licensing remains undecided.
+- Recovery is isolated only; no direct live restore or automatic cleanup.
+- Automatic retention, garbage collection and local results indexing are deferred.
+- Recovery does not guarantee ACL, timestamp or alternate-stream preservation.
+- Cooperative locking does not prevent arbitrary external filesystem changes.
+- Independent off-disk backups remain necessary.
 
 ## Core runtime check addition - 2026-12-16
 

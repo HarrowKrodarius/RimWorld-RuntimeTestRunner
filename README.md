@@ -35,7 +35,9 @@ variables are retained for compatibility with the validated implementation.
 - Harmony patch registration assertions.
 - Configurable protected directory verification.
 - Configurable expected module installation locations.
-- Original configuration and save backups.
+- Content-addressed incremental configuration and save backups.
+- Verified isolated snapshot recovery and historical backup import.
+- Shared operation locking and interrupted-operation protection.
 - Before-and-after filesystem integrity manifests.
 - Diagnostic distribution integrity verification.
 - Runtime log collection and error classification.
@@ -47,13 +49,14 @@ variables are retained for compatibility with the validated implementation.
 
 ## Architecture
 
-RuntimeTestRunner consists of three primary components:
+RuntimeTestRunner consists of four primary components:
 
 | Component | Responsibility |
 | --- | --- |
 | Bash launcher | Configuration resolution, argument validation and preflight checks |
 | PowerShell runner | Environment protection, process management and acceptance verification |
 | RuntimeDiagnostics | In-game inspection and diagnostic report generation |
+| Recovery store | SHA-256 content objects, immutable snapshots, runtime references and lifecycle evidence |
 
 The diagnostic module executes inside RimWorld and reports the actual loaded
 modules, managed assemblies and requested diagnostic assertions.
@@ -66,11 +69,20 @@ checks environment integrity and determines final acceptance.
     RimWorld-RuntimeTestRunner/
     |-- build.sh
     |-- run.sh
+    |-- recover.sh
+    |-- Build-DiagnosticInternal.sh
     |-- Run-RuntimeTest.ps1
     |-- README.md
     |-- CHANGELOG.md
     |-- Config/
     |   |-- paths.sh
+    |   |-- Backup*.ps1 (store, snapshots, lifecycle and recovery)
+    |   |-- DiagnosticBuildGuard.ps1
+    |   |-- DiagnosticDistribution.ps1
+    |   |-- Invoke-BackupRecovery.ps1
+    |   |-- Invoke-DiagnosticBuild.ps1
+    |   |-- Invoke-DiagnosticBuild.sh
+    |   |-- Test-Backup*.ps1 and Test-Backup*Cli.sh
     |   |-- Resolve-LocalSettings.ps1
     |   |-- ProtectionSettings.ps1
     |   |-- LogErrorClassification.ps1
@@ -209,6 +221,13 @@ The build process retains compilation evidence and preserves an existing
 verified external distribution before replacing its generated artifacts.
 
 Generated build outputs are not committed.
+
+Use the public `build.sh` wrapper, not `Build-DiagnosticInternal.sh`.
+The wrapper supervises the build under the shared Windows operation lock.
+Runtime execution and recovery commands use the same lock. A surviving
+active-build record after an interrupted supervisor requires operator review;
+do not remove it merely to bypass a blocked operation. The lock coordinates
+participating runner entry points, not arbitrary external processes.
 
 The build system does not overwrite the diagnostic module installed in the
 game's Mods directory.
@@ -508,7 +527,9 @@ The runner:
 
 1. Verifies that RimWorld is closed.
 2. Validates the requested configuration.
-3. Backs up and verifies the original configuration and saves.
+3. Captures and verifies an incremental snapshot of the original configuration
+   and saves, publishing a completed backup transaction and runtime reference
+   before launching the game.
 4. Records integrity manifests.
 5. Prepares or verifies the development-only diagnostic installation.
 6. Generates an isolated module configuration.
@@ -517,7 +538,8 @@ The runner:
 9. Requests and verifies native game shutdown.
 10. Collects available runtime logs.
 11. Verifies the original environment.
-12. Records the final acceptance outcome.
+12. Records the final acceptance outcome and, when recovery integrity is
+    established, publishes the corresponding immutable recovery outcome.
 
 The original active module configuration is not intentionally replaced.
 
@@ -543,7 +565,8 @@ Evidence may include:
 - Acceptance status.
 - Collected runtime logs.
 - Detected, known and unexpected error reports.
-- Original configuration and save backups.
+- Recovery reference and original player log when available.
+- Historical full backup payloads for older, non-retired runs.
 - Before-and-after integrity manifests.
 - Process output.
 
@@ -554,6 +577,94 @@ An accepted run must satisfy all applicable diagnostic, process, log and
 integrity requirements.
 
 A successful process exit alone does not establish runtime acceptance.
+
+## Incremental Recovery Backups
+
+The local `Backups/` store uses SHA-256 content addressing. Identical file
+content is stored once per store, including across different snapshots and
+runtime runs. Existing objects are verified before reuse. Snapshot identity
+is derived from canonical file paths, lengths, hashes and directory entries,
+not the runtime identifier or timestamp. Independent runtime references retain
+individual outcomes even when multiple runs share one snapshot.
+
+    Backups/
+    |-- Store.json
+    |-- Objects/sha256/<prefix>/<hash>
+    |-- Snapshots/<snapshot-id>.json
+    |-- References/
+    |-- Transactions/
+    `-- Recovery/<recovery-id>/
+
+The snapshot and transaction metadata are published before game launch.
+Incomplete transactions, pending outcomes, inconsistent lifecycle metadata
+and invalid referenced content block subsequent runtime startup. The runner
+verifies original configuration and saves before and after the test; it also
+verifies the recovery reference and snapshot. Outcome records bind the
+original acceptance report to the recovery reference. Failed and interrupted
+runs remain protected; there is no automatic expiration or garbage collection.
+
+### Recovery commands
+
+Run from the runner repository using Git Bash. Close RimWorld and avoid
+concurrent external changes before recovery operations.
+
+```bash
+bash recover.sh --help
+bash recover.sh --status
+bash recover.sh --finalize-run RUN_ID
+bash recover.sh --acknowledge-interrupted RUN_ID --reason "Reviewed interruption"
+bash recover.sh --import-historical RUN_ID --confirm-import
+bash recover.sh --restore SNAPSHOT_ID
+```
+
+Replace `RUN_ID` with the actual 32-character lowercase hexadecimal run ID
+and `SNAPSHOT_ID` with the actual 64-character lowercase hexadecimal snapshot
+ID. The commands have the following purposes:
+
+| Command | Behavior |
+| --- | --- |
+| `--status` | Read-only readiness review; nonzero exit when blocked. |
+| `--finalize-run` | Reconcile a completed native backup transaction using an existing valid acceptance report and integrity evidence. |
+| `--acknowledge-interrupted` | Explicitly record review of a completed native backup transaction without acceptance; does not mark the runtime test passed. |
+| `--import-historical` | Explicitly import a verified older full backup with its original outcome and provenance; preserves original files. |
+| `--restore` | Reconstruct the verified snapshot in a new isolated recovery directory; does not replace live configuration or saves. |
+
+Do not fabricate acceptance reports or manually alter immutable records to
+unblock recovery. Incomplete backup transactions and incomplete imports require
+review. Completed historical imports are idempotent and cannot be finalized or
+acknowledged through the native outcome commands.
+
+### Historical imports and retention
+
+Historical import validates original acceptance, configuration and save
+manifests, player log evidence and snapshot content. It retains the original
+success or failure outcome and supports the known legacy acceptance schemas.
+It does not invent missing fields or change original acceptance reports.
+
+An explicitly authorized, separately verified one-time maintenance operation
+retired redundant full backup and reconstruction payloads after all historical
+imports and independent reconstructions passed. Retirement retained all
+incremental objects, snapshots, references, original logs and acceptance
+manifests, recovery request and completion records, and a separate local
+retirement audit. A metadata-only historical recovery directory records a past
+reconstruction, not a currently materialized copy. Use a new isolated restore
+when content is needed again.
+
+This maintenance operation is not a public cleanup command or a general
+retention policy implementation. Automatic artifact retention and object garbage
+collection remain deferred. Do not remove historical evidence or recovery
+metadata merely because a snapshot exists. Retain the local retirement audit
+alongside the original migration and current store inventory evidence.
+
+### Recovery scope
+
+Recovery preserves ordinary file content, relative paths and empty directories.
+It does not promise preservation of ACLs, timestamps, alternate data streams,
+or other filesystem metadata. Supported paths are ordinary absolute Windows
+drive paths; unsupported reparse points, traversal and unsafe names are rejected.
+Do not treat the content store as an independent off-disk backup. A corrupt or
+lost store can affect multiple references sharing the same objects. External
+filesystem races cannot be eliminated by the cooperative operation lock.
 
 ## Runtime Error Classification
 
@@ -643,6 +754,28 @@ correctly cause runtime rejection.
 Private runtime reports and acceptance evidence are retained locally and
 are not distributed with this repository.
 
+### Incremental backup validation
+
+The incremental backup feature was validated separately from the initial
+portable acceptance matrix above. Results include 330 unique synthetic backup
+assertions and eight additional retirement compatibility assertions (338 total),
+12 existing integrity-helper regression assertions, and two generic startup
+executions with 20/20 assertions each. The native and historical CLI regression
+suites passed 8/8 and 10/10 respectively; these repeated tests are not added to
+the unique assertion count. An additional native isolated reconstruction met
+12 verification requirements.
+
+Eleven historical backups (eight successful and three failed runs) were
+imported and independently reconstructed. With two new native references,
+the accepted store contained 13 references, two snapshots and 186 unique
+objects totaling 1,740,475,100 bytes. Original outcomes and evidence remained
+unchanged. The later authorized maintenance retired 44 redundant payload
+directories totaling 38,635,812,138 logical bytes; observed free-space increase
+was 38,374,658,048 bytes on the tested machine. All retained references and
+startup readiness passed post-retirement verification. These are local
+validation measurements, not guaranteed savings for other installations.
+No diagnostic rebuild was required for the incremental backup feature.
+
 ## Safety and Limitations
 
 RuntimeTestRunner is a development utility, not a complete gameplay
@@ -677,7 +810,9 @@ Keep independent backups of important saves and development repositories.
 
 Runtime evidence and backups can consume significant disk space.
 
-Review local evidence before deleting old runtime directories.
+Do not delete runtime directories, references, objects or recovery metadata
+without a reviewed dependency-aware retirement plan. Automatic retention and
+cleanup are not implemented. A local test-results database is deferred.
 
 ## Repository Privacy
 
@@ -693,7 +828,8 @@ The following must remain local:
 - Runtime reports and logs.
 - Historical run identifiers.
 - Environment integrity manifests.
-- Runtime backups.
+- Runtime backups, incremental store metadata and objects.
+- Historical migration and retirement plans, manifests and audit evidence.
 - Generated build artifacts.
 - Game assemblies.
 - Harmony assemblies.
