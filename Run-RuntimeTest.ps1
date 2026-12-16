@@ -29,6 +29,19 @@ $RunnerDirectory = $PSScriptRoot
 
 . (Join-Path $RunnerDirectory "Config/LogErrorClassification.ps1")
 . (Join-Path $RunnerDirectory "Config/ProtectionSettings.ps1")
+. (Join-Path $RunnerDirectory "Config/BackupOperationLock.ps1")
+. (Join-Path $RunnerDirectory "Config/BackupStore.ps1")
+. (Join-Path $RunnerDirectory "Config/BackupObjects.ps1")
+. (Join-Path $RunnerDirectory "Config/BackupSnapshots.ps1")
+. (Join-Path $RunnerDirectory "Config/BackupRecovery.ps1")
+. (Join-Path $RunnerDirectory "Config/BackupReferences.ps1")
+. (Join-Path $RunnerDirectory "Config/BackupOutcomes.ps1")
+. (Join-Path $RunnerDirectory "Config/BackupHistorical.ps1")
+. (Join-Path $RunnerDirectory "Config/BackupHistoricalProvenance.ps1")
+. (Join-Path $RunnerDirectory "Config/BackupHistoricalCompletion.ps1")
+. (Join-Path $RunnerDirectory "Config/BackupStartup.ps1")
+. (Join-Path $RunnerDirectory "Config/DiagnosticBuildGuard.ps1")
+. (Join-Path $RunnerDirectory "Config/DiagnosticDistribution.ps1")
 
 $DiagnosticPackageId =
     "harrowkrodarius.grimworld.runtimediagnostics"
@@ -78,8 +91,11 @@ $DiagnosticBefore = @()
 $DiagnosticInstallationReady = $false
 
 $GameProcess = $null
-$Mutex = $null
-$MutexAcquired = $false
+$OperationLock = $null
+$BackupStoreRoot = Join-Path $RunnerDirectory "Backups"
+$BackupReference = $null
+$BackupReferenceDigest = $null
+$RecoveryVerifiedAfter = $false
 $ExitCode = 1
 
 $GameStarted = $false
@@ -219,6 +235,7 @@ function Test-SamePath {
 function Get-TreeManifest {
     param([string]$Root)
 
+    $null = Assert-BackupPathSafe $Root
     Assert-Condition `
         (Test-Path -LiteralPath $Root -PathType Container) `
         "Required directory missing: $Root"
@@ -227,19 +244,16 @@ function Get-TreeManifest {
         $Root
     ).TrimEnd('\', '/')
 
-    $Entries = @(
-        Get-ChildItem `
-            -LiteralPath $Root `
-            -Recurse `
-            -Force
-    )
-
-    foreach ($Entry in $Entries) {
-        if (
-            ($Entry.Attributes -band
-                [System.IO.FileAttributes]::ReparsePoint) -ne 0
-        ) {
-            throw "Unexpected reparse point: $($Entry.FullName)"
+    $Root = Assert-BackupPathSafe $Root
+    $Entries = New-Object 'System.Collections.Generic.List[object]'
+    $Pending = New-Object 'System.Collections.Generic.Stack[string]'
+    $Pending.Push($Root)
+    while ($Pending.Count -gt 0) {
+        $Directory = Assert-BackupPathSafe ($Pending.Pop())
+        foreach ($Entry in Get-ChildItem -LiteralPath $Directory -Force -ErrorAction Stop) {
+            $SafePath = Assert-BackupPathSafe $Entry.FullName
+            $Entries.Add($Entry)
+            if ($Entry.PSIsContainer) { $Pending.Push($SafePath) }
         }
     }
 
@@ -249,6 +263,7 @@ function Get-TreeManifest {
                 $Root.Length + 1
             ).Replace('\', '/')
 
+            $null = Assert-BackupPathSafe $Entry.FullName
             if ($Entry.PSIsContainer) {
                 "DIR`t$Relative"
             }
@@ -1068,6 +1083,35 @@ function Collect-GameLogs {
 
 #region Main Execution
 
+# Acquire outside the runtime try/finally: contention must not enter cleanup.
+$OperationLock = Enter-BackupOperationLock
+try {
+    # Reject overlapping recovery and live data roots before initialization.
+    $BackupStoreRoot = Assert-BackupPathSafe $BackupStoreRoot
+    $OriginalDataSafe = Assert-BackupPathSafe ($OriginalDataDirectory.TrimEnd('\','/'))
+    $GameDirectorySafe = Assert-BackupPathSafe ($GameDirectory.TrimEnd('\','/'))
+    foreach ($ProtectedRoot in @($OriginalDataSafe,$GameDirectorySafe)) {
+        if ((Test-SamePath $BackupStoreRoot $ProtectedRoot) -or
+            $BackupStoreRoot.StartsWith($ProtectedRoot+'\',[StringComparison]::OrdinalIgnoreCase) -or
+            $ProtectedRoot.StartsWith($BackupStoreRoot+'\',[StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Backup store overlaps original data or game installation.'
+        }
+    }
+    $null = Assert-BackupPathSafe $RunDirectory
+    $null = Assert-BackupPathSafe $OriginalConfig
+    $null = Assert-BackupPathSafe $OriginalSaves
+
+    $RunsRoot = Assert-BackupPathSafe (Join-Path $RunnerDirectory 'Runs')
+    foreach ($ProtectedRoot in @($OriginalDataSafe,$GameDirectorySafe,$BackupStoreRoot)) {
+        if ((Test-SamePath $RunsRoot $ProtectedRoot) -or
+            $RunsRoot.StartsWith($ProtectedRoot+'\',[StringComparison]::OrdinalIgnoreCase) -or
+            $ProtectedRoot.StartsWith($RunsRoot+'\',[StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Run directory overlaps protected data or recovery store.'
+        }
+    }
+    Assert-DiagnosticBuildIdle $RunnerDirectory
+    Assert-DiagnosticDistribution $RunnerDirectory
+    Assert-BackupStartupReady $BackupStoreRoot $RunsRoot
 try {
 
     Write-Section "RUNTIME TEST RUNNER PREFLIGHT"
@@ -1111,22 +1155,11 @@ try {
             $OriginalDataDirectory)) `
         "Test directory must not equal original game data."
 
-    $Mutex = New-Object `
-        System.Threading.Mutex(
-            $false,
-            "Local\GrimWorldRuntimeTestRunner"
-        )
-
-    $MutexAcquired = $Mutex.WaitOne(0)
-
-    Assert-Condition `
-        $MutexAcquired `
-        "Another RuntimeTestRunner instance is active."
-
     Assert-Condition `
         (Test-GameClosed) `
         "RimWorld must be closed before running automated tests."
 
+    [IO.Directory]::CreateDirectory($RunsRoot) | Out-Null
     New-Item `
         -ItemType Directory `
         -Path $RunDirectory |
@@ -1202,15 +1235,31 @@ try {
             (Join-Path $RunDirectory "original-saves-before.txt")
     )
 
-    Backup-ProtectedDirectory `
-        $OriginalConfig `
-        (Join-Path $RecoveryDirectory "Config") `
-        $ConfigBefore
+    $null = Initialize-BackupStore $BackupStoreRoot
 
-    Backup-ProtectedDirectory `
-        $OriginalSaves `
-        (Join-Path $RecoveryDirectory "Saves") `
-        $SavesBefore
+    $BackupReference = New-BackupSnapshot `
+        -Root $BackupStoreRoot `
+        -RunId $RunId `
+        -ConfigSource $OriginalConfig `
+        -ConfigManifest $ConfigBefore `
+        -SavesSource $OriginalSaves `
+        -SavesManifest $SavesBefore
+
+    $BackupState = Get-BackupTransactionState $BackupStoreRoot $RunId
+    Assert-Condition `
+        ($BackupState.TransactionState -ceq 'Complete' -and
+         $BackupState.SnapshotId -ceq $BackupReference.SnapshotId) `
+        'Incremental recovery transaction verification failed.'
+
+    # Secondary evidence copy; the store reference remains authoritative.
+    $ReferenceSource = Resolve-BackupStorePath $BackupStoreRoot ('References/'+$RunId+'.json')
+    $ReferenceDestination = Resolve-BackupStorePath $RunDirectory 'backup-reference.json'
+    [IO.File]::Copy($ReferenceSource,$ReferenceDestination,$false)
+    Assert-Condition `
+        ((Get-FileDigest $ReferenceSource) -ceq (Get-FileDigest $ReferenceDestination)) `
+        'Run backup reference verification failed.'
+    $BackupReferenceDigest = Get-FileDigest $ReferenceSource
+    Write-Host "Recovery snapshot: $($BackupReference.SnapshotId)"
 
     Add-Result `
         "Original configuration and saves backed up and verified" `
@@ -1471,6 +1520,31 @@ finally {
             "Protected environment could not be fully verified."
     }
 
+    # Independently revalidate recovery metadata and objects before acceptance.
+    if ($null -ne $BackupReferenceDigest) {
+        try {
+            $StateAfter = Get-BackupTransactionState $BackupStoreRoot $RunId
+            Assert-Condition `
+                ($StateAfter.TransactionState -ceq 'Complete' -and
+                 $StateAfter.SnapshotId -ceq $BackupReference.SnapshotId) `
+                'Recovery transaction changed during runtime.'
+            $ReferenceSource = Resolve-BackupStorePath $BackupStoreRoot ('References/'+$RunId+'.json')
+            $ReferenceDestination = Resolve-BackupStorePath $RunDirectory 'backup-reference.json'
+            Assert-Condition `
+                ((Get-FileDigest $ReferenceSource) -ceq $BackupReferenceDigest -and
+                 (Get-FileDigest $ReferenceDestination) -ceq $BackupReferenceDigest) `
+                'Recovery reference changed during runtime.'
+            $RecoveryVerifiedAfter = $true
+            Add-Result 'Recovery snapshot and reference unchanged and verified' $true
+        }
+        catch {
+            Add-Result 'Recovery snapshot and reference unchanged and verified' $false $_.Exception.ToString()
+        }
+    }
+    else {
+        Add-Result 'Recovery snapshot and reference unchanged and verified' $false 'No verified recovery reference was established.'
+    }
+
     $FailedResults = @(
         $Results |
         Where-Object { -not $_.Passed }
@@ -1546,7 +1620,22 @@ finally {
 
             Write-Host ""
             Write-Host "Run directory: $RunDirectory"
-            Write-Host "Original backups retained."
+            Write-Host "Recovery metadata and run-specific evidence retained."
+
+            if ($RecoveryVerifiedAfter) {
+                try {
+                    $Outcome = Complete-BackupRunReference $BackupStoreRoot (Join-Path $RunnerDirectory 'Runs') $RunId
+                    Write-Host "Recovery reference outcome: $($Outcome.RunOutcome)"
+                }
+                catch {
+                    $ExitCode = 1
+                    Write-Host "[FAIL] Recovery outcome publication failed; preserve recovery evidence."
+                    Write-Host $_.Exception.ToString()
+                }
+            }
+            else {
+                Write-Host "[INFO] Recovery outcome not finalized because recovery integrity was not established."
+            }
         }
     }
     catch {
@@ -1558,18 +1647,14 @@ finally {
     }
     finally {
 
-        if ($MutexAcquired -and $null -ne $Mutex) {
-            $Mutex.ReleaseMutex()
-        }
-
-        if ($null -ne $Mutex) {
-            $Mutex.Dispose()
-        }
-
         if ($null -ne $GameProcess) {
             $GameProcess.Dispose()
         }
     }
+}
+
+} finally {
+    Exit-BackupOperationLock $OperationLock
 }
 
 #endregion

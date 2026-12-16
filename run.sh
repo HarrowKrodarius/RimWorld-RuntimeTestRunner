@@ -229,8 +229,6 @@ if [[ "$PREFLIGHT_ONLY" -eq 1 ]]; then
 
 fi
 
-mkdir -p "$RUNNER_DIR/Runs"
-
 echo
 echo "=== START AUTOMATED RUNTIME TEST ==="
 
